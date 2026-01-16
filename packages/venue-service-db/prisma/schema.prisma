@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum VenueStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum CourtStatus {
+  ACTIVE
+  MAINTENANCE
+  INACTIVE
+}
+
+enum SportType {
+  FOOTBALL
+  BADMINTON
+  TENNIS
+}
+
+enum SurfaceType {
+  TURF
+  INDOOR
+  CONCRETE
+}
+
+//
+// ===============================
+// VENUE (Địa điểm / Khu sân)
+// ===============================
+model Venue {
+  id        String      @id @default(uuid())
+  ownerId   String // keycloak user id (owner)
+  name      String
+  address   String
+  latitude  Float?
+  longitude Float?
+  status    VenueStatus @default(ACTIVE)
+  courts    Court[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([ownerId])
+}
+
+//
+// ===============================
+// COURT (Sân cụ thể để đặt)
+// ===============================
+model Court {
+  id           String        @id @default(uuid())
+  venueId      String
+  name         String // Sân 1, Sân 2
+  sportType    SportType
+  capacity     Int // 5, 7, 11 người
+  surface      SurfaceType
+  status       CourtStatus   @default(ACTIVE)
+  venue        Venue         @relation(fields: [venueId], references: [id])
+  timeSlots    TimeSlot[]
+  pricingRules PricingRule[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([venueId])
+}
+
+//
+// ===============================
+// TIME SLOT (Khung giờ cơ bản)
+// ===============================
+model TimeSlot {
+  id        String   @id @default(uuid())
+  courtId   String
+  startTime Int // phút trong ngày (VD: 360 = 06:00)
+  endTime   Int // phút trong ngày (VD: 420 = 07:00)
+  basePrice Int // giá mặc định (VND)
+  court     Court    @relation(fields: [courtId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([courtId, startTime, endTime])
+  @@index([courtId])
+}
+
+//
+// ===============================
+// PRICING RULE (Giá theo điều kiện)
+// ===============================
+model PricingRule {
+  id        String   @id @default(uuid())
+  courtId   String
+  dayOfWeek Int? // 0 = Sunday, 6 = Saturday (null = mọi ngày)
+  startTime Int? // phút trong ngày
+  endTime   Int?
+  price     Int // giá override
+  court     Court    @relation(fields: [courtId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([courtId])
+}
