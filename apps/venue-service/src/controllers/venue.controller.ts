@@ -24,7 +24,7 @@ export const updateVenue = async (req: Request, res: Response) => {
 export const deleteVenue = async (req: Request, res: Response) => {
   const { id } = req.params;
 
-  if (!id || id.toString().trim() === "") {
+  if (!id) {
     return res.status(400).json({ message: "Venue not found" });
   }
 

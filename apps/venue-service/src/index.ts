@@ -1,7 +1,8 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
 import morgan from "morgan";
-import venueRouter from "./routes/venue.route"
+import courtRouter from "./routes/court.route";
+import venueRouter from "./routes/venue.route";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/health", (req: Request, res: Response) => {
 });
 
 app.use("/venue", venueRouter);
+app.use("/court", courtRouter);
 
 const start = async () => {
   try {
