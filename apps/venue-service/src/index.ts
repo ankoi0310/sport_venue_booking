@@ -1,8 +1,13 @@
 import express, { Request, Response } from "express";
+import cors from "cors";
+import morgan from "morgan";
+import venueRouter from "./routes/venue.route"
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
+app.use(morgan("dev"));
 
 app.get("/health", (req: Request, res: Response) => {
   res.status(200).json({
@@ -11,6 +16,8 @@ app.get("/health", (req: Request, res: Response) => {
     timestamp: Date.now(),
   });
 });
+
+app.use("/venue", venueRouter);
 
 const start = async () => {
   try {

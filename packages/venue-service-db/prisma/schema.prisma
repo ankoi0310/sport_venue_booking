@@ -41,7 +41,7 @@ enum SurfaceType {
 // VENUE (Địa điểm / Khu sân)
 // ===============================
 model Venue {
-  id        String      @id @default(uuid())
+  id        Int      @id @default(autoincrement())
   ownerId   String // keycloak user id (owner)
   name      String
   address   String
@@ -60,8 +60,8 @@ model Venue {
 // COURT (Sân cụ thể để đặt)
 // ===============================
 model Court {
-  id           String        @id @default(uuid())
-  venueId      String
+  id           Int        @id @default(autoincrement())
+  venueId      Int
   name         String // Sân 1, Sân 2
   sportType    SportType
   capacity     Int // 5, 7, 11 người
@@ -81,8 +81,8 @@ model Court {
 // TIME SLOT (Khung giờ cơ bản)
 // ===============================
 model TimeSlot {
-  id        String   @id @default(uuid())
-  courtId   String
+  id        Int   @id @default(autoincrement())
+  courtId   Int
   startTime Int // phút trong ngày (VD: 360 = 06:00)
   endTime   Int // phút trong ngày (VD: 420 = 07:00)
   basePrice Int // giá mặc định (VND)
@@ -99,8 +99,8 @@ model TimeSlot {
 // PRICING RULE (Giá theo điều kiện)
 // ===============================
 model PricingRule {
-  id        String   @id @default(uuid())
-  courtId   String
+  id        Int   @id @default(autoincrement())
+  courtId   Int
   dayOfWeek Int? // 0 = Sunday, 6 = Saturday (null = mọi ngày)
   startTime Int? // phút trong ngày
   endTime   Int?

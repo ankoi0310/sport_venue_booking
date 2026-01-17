@@ -1,10 +1,3 @@
-/*
-  Warnings:
-
-  - You are about to drop the `Post` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `User` table. If the table is not empty, all the data it contains will be lost.
-
-*/
 -- CreateEnum
 CREATE TYPE "VenueStatus" AS ENUM ('ACTIVE', 'INACTIVE');
 
@@ -17,18 +10,9 @@ CREATE TYPE "SportType" AS ENUM ('FOOTBALL', 'BADMINTON', 'TENNIS');
 -- CreateEnum
 CREATE TYPE "SurfaceType" AS ENUM ('TURF', 'INDOOR', 'CONCRETE');
 
--- DropForeignKey
-ALTER TABLE "Post" DROP CONSTRAINT "Post_authorId_fkey";
-
--- DropTable
-DROP TABLE "Post";
-
--- DropTable
-DROP TABLE "User";
-
 -- CreateTable
 CREATE TABLE "Venue" (
-    "id" TEXT NOT NULL,
+    "id" SERIAL NOT NULL,
     "ownerId" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "address" TEXT NOT NULL,
@@ -43,8 +27,8 @@ CREATE TABLE "Venue" (
 
 -- CreateTable
 CREATE TABLE "Court" (
-    "id" TEXT NOT NULL,
-    "venueId" TEXT NOT NULL,
+    "id" SERIAL NOT NULL,
+    "venueId" INTEGER NOT NULL,
     "name" TEXT NOT NULL,
     "sportType" "SportType" NOT NULL,
     "capacity" INTEGER NOT NULL,
@@ -58,8 +42,8 @@ CREATE TABLE "Court" (
 
 -- CreateTable
 CREATE TABLE "TimeSlot" (
-    "id" TEXT NOT NULL,
-    "courtId" TEXT NOT NULL,
+    "id" SERIAL NOT NULL,
+    "courtId" INTEGER NOT NULL,
     "startTime" INTEGER NOT NULL,
     "endTime" INTEGER NOT NULL,
     "basePrice" INTEGER NOT NULL,
@@ -71,8 +55,8 @@ CREATE TABLE "TimeSlot" (
 
 -- CreateTable
 CREATE TABLE "PricingRule" (
-    "id" TEXT NOT NULL,
-    "courtId" TEXT NOT NULL,
+    "id" SERIAL NOT NULL,
+    "courtId" INTEGER NOT NULL,
     "dayOfWeek" INTEGER,
     "startTime" INTEGER,
     "endTime" INTEGER,
